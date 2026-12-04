@@ -4,13 +4,13 @@ This is a local review record, not a hosted pull request or merge approval.
 
 | Field | Record |
 |---|---|
-| Base revision / proposal revision | |
-| Complete changed file list (`git diff --name-only BASE PROPOSAL`) | |
-| Design decision (feature, boundary, fallback choice) | |
-| Authored changes | |
-| Assisted changes (and how each was inspected) | |
-| Checks run (command, location, revision, result) | |
-| Reviewer findings and resolution (location, concern, consequence, verification) | |
-| Reviewer decision (approve / request changes / pending named evidence) | |
-| Remaining limitations | |
-| Remaining step (e.g. hosted PR in an authorised environment) | |
+| Base revision / proposal revision | Base `b5c96ea` (`main`, supplied W3.10 starter) / proposal: tip of `p3/allowed-moves-hint` after the F1 fix (`git log -1 --oneline`) |
+| Complete changed file list (`git diff --name-only BASE PROPOSAL`) | Code: `browser/app.mjs`, `browser/index.html`, `src/presentation.ts`, `tests/presentation.test.mjs`, `tests/hint-flow.test.mjs`. Records: `evidence/assistance-record.md`, `evidence/browser-checks.md`, `evidence/evaluation-record.md`, `evidence/evidence.md`, `evidence/review-record.md` |
+| Design decision (feature, boundary, fallback choice) | Feature: show the allowed moves for the current state and explain why an offered hint is allowed. Boundary: a new pure module `src/presentation.ts` (`describeAllowedMoves`, `explainHint`) that only reads board and state and returns display data; legality comes from the supplied `allowedActions()`. The browser already may load `dist/presentation.js`, so the host is unchanged. Fallback: kept the supplied deterministic one (first allowed move in N/E/S/W order, `null` when no move), chosen on the server, so wrong or missing advice always becomes a legal move. Advice stays display data: the only state change is `state = result.state` in `move()` |
+| Authored changes | Page wiring in `browser/index.html` (two new elements) and `browser/app.mjs` (import, allowed-moves line in `render()`, `showAdvice(text, why)`, clearing old advice after an accepted move, explanation in `onHint()`), edited by hand. Browser checks, evaluation judgements (helpful / not helpful) and the failure diagnosis were done by me |
+| Assisted changes (and how each was inspected) | `src/presentation.ts`, `tests/presentation.test.mjs`, `tests/hint-flow.test.mjs`, the exact page edits and the F1 whitespace fix were drafted with a coding agent (see `assistance-record.md`). Inspected by reading every line, checking each expected value against the board map, running the tests myself and checking the page in the browser |
+| Checks run (command, location, revision, result) | `python lab.py test --candidate project/game` (lab root, `b5c96ea`): 29/29. `npx tsc -p tsconfig.json` + `node --test tests/*.test.mjs` (`project/game`, `580b078`): 35/35; (`43f4d19` and after F1): 41/41. Browser checks in all modes (`browser-checks.md`), evaluation (`evaluation-record.md`), failure-to-event links in `evidence.md` |
+| Reviewer findings and resolution (location, concern, consequence, verification) | **F1** `browser/app.mjs`: accidental whitespace changes (2 blank lines removed, a spaces-only line, 12-space indent) made the diff look bigger than the change → fixed; verified `git diff main -- browser/app.mjs` shows only the 2 intended `-` lines and 41/41 pass. **F2** `src/presentation.ts` `OFFSET` repeats the direction steps of `rules.ts` (not exported) → accepted: only the explanation text could drift, never legality; changing supplied rules is out of scope. **F3** `explainHint` "not allowed" branch is never reached from the page (the server only returns allowed hints) → kept as a defensive path, covered by a test. **F4** no automated test for the page → accepted; covered by the manual `browser-checks.md`, and not claimed as covered by the fixed suite |
+| Reviewer decision (approve / request changes / pending named evidence) | **Self-review: approve after F1.** No partner was assigned, so an independent reviewer decision is **pending** (partner or facilitator) |
+| Remaining limitations | Local stub only, so nothing is shown about real model quality. No automated page test. `OFFSET` duplication (F2). Peer trace and peer review pending. Terminal events are local evidence, not Grafana |
+| Remaining step (e.g. hosted PR in an authorised environment) | Hosted PR and reviewer approval in an authorised environment; partner review |
