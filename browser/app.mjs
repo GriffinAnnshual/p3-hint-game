@@ -1,7 +1,7 @@
 // Supplied browser hint flow. Moves are applied locally by the rule evaluator; advice is display data.
 import { evaluate, initialState, REFERENCE_BOARD } from '/dist/rules.js';
 import { askForHint } from './client.mjs';
-
+import { describeAllowedMoves, explainHint } from '/dist/presentation.js';
 const board = REFERENCE_BOARD;
 let state = initialState(board);
 let stateVersion = 0; // changes whenever the player's state changes (accepted move or reset)
@@ -28,19 +28,22 @@ function render(message) {
   $('#board').innerHTML = rows.join('');
   $('#state').textContent = JSON.stringify(state);
   $('#status').textContent = `Status: ${state.status} | moves remaining: ${state.movesRemaining} | score: ${state.score}`;
+  $('#allowed').textContent = describeAllowedMoves(board, state).text;
   if (message !== undefined) $('#message').textContent = message;
 }
 
-function showAdvice(text) {
+function showAdvice(text, why = '') {
   $('#advice').textContent = text;
+  $('#hint-why').textContent = why;
 }
-
 // Only the player's move action invokes the rule evaluator to update state.
 function move(direction) {
   const result = evaluate(board, state, { type: 'move', direction });
   if (result.accepted) {
-    state = result.state;
+     state = result.state;
     stateVersion += 1;
+    showAdvice(''); // advice shown for the old position no longer applies
+  
   }
   render(result.accepted ? `Moved ${direction}.` : `Rejected (${result.reason}); state unchanged.`);
 }
@@ -73,7 +76,10 @@ async function onHint() {
     if (envelope.hint === null) {
       showAdvice(`No permitted action. (source: ${envelope.source}, request ID: ${envelope.requestId})`);
     } else {
-      showAdvice(`Suggested: ${envelope.hint.action.direction} - ${envelope.hint.explanation} (source: ${envelope.source}, request ID: ${envelope.requestId})`);
+            showAdvice(
+        `Suggested: ${envelope.hint.action.direction} - ${envelope.hint.explanation} (source: ${envelope.source}, request ID: ${envelope.requestId})`,
+        `Why it is allowed: ${explainHint(board, state, envelope.hint.action.direction)}`,
+      );
     }
   } catch {
     showAdvice('Advice unavailable; keep playing.');
