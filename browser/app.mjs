@@ -40,7 +40,7 @@ function showAdvice(text, why = '') {
 function move(direction) {
   const result = evaluate(board, state, { type: 'move', direction });
   if (result.accepted) {
-     state = result.state;
+    state = result.state;
     stateVersion += 1;
     showAdvice(''); // advice shown for the old position no longer applies
   
