@@ -1,6 +1,6 @@
 # P3 evidence record (keep it short)
 
-Pair / personal branch: solo (no partner assigned; peer steps recorded as pending) · branch `p3/allowed-moves-hint` (base `main` = supplied W3.10 starter)
+Pair / personal branch: solo (no partner assigned; peer steps recorded as pending) · branch `p3/allowed-moves-hint` (base = supplied W3.10 starter `b5c96ea`, tagged `supplied-starter`; the branch was later merged into `main`, so where these records say `git diff main` the same comparison is now `git diff supplied-starter`)
 
 | Milestone | Commit | Command(s) run | Actual result | Observed / unverified |
 |---|---|---|---|---|

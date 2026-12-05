@@ -134,8 +134,8 @@ The page itself has no automated test; it is checked by hand in `evidence/browse
 | `evidence/` | Project records (below) |
 | `screenshots/` | Screenshots for this README |
 
-The `main` branch is the untouched supplied starter; the work is on `p3/allowed-moves-hint`. `git diff main`
-shows exactly what changed.
+The untouched supplied starter is tagged `supplied-starter` (commit `b5c96ea`). The work was done on the branch
+`p3/allowed-moves-hint` and merged into `main`. `git diff supplied-starter` shows exactly what changed.
 
 ## Evidence
 
