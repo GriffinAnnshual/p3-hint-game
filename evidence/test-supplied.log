@@ -1,0 +1,41 @@
+# python lab.py test --candidate project/game   (from p3-hint-game, commit 57c7c8b, 2026-12-05T10:07:40Z, Node v26.11.1)
+$ tsc -p tsconfig.json   (in project\game)
+$ node --test tests/evaluation.test.mjs tests/signals.test.mjs
+✔ H01 permitted east at the start is accepted from the model (7.1113ms)
+✔ H01 accepted explanation is returned without trimming (0.7369ms)
+✔ H01 extra response fields are omitted from the public hint (1.0685ms)
+✔ H01 an explanation of exactly 160 UTF-16 units is accepted (0.6735ms)
+✔ H02 west from the starting edge falls back to east (0.3204ms)
+✔ H02 north from the starting edge falls back to east (0.2178ms)
+✔ H02 south into the wall from (1,0) falls back to east (0.4454ms)
+✔ H02 east from (2,1) falls back to north (0.8856ms)
+✔ H03 malformed JSON text falls back (1.4617ms)
+✔ H03 parsed null falls back (0.3678ms)
+✔ H03 parsed array falls back (0.1895ms)
+✔ H03 a response without an action falls back (0.1417ms)
+✔ H03 an action whose type is not move falls back (0.1236ms)
+✔ H03 an unknown direction value falls back (0.0964ms)
+✔ H03 a whitespace-only explanation falls back (0.102ms)
+✔ H03 an explanation of 161 UTF-16 units falls back (0.0855ms)
+✔ H04 an abort-aware hanging client times out to fallback (56.2712ms)
+✔ H04 a provider failure falls back (0.9944ms)
+✔ H04 an HTTP error status from the transport falls back (0.8869ms)
+✔ H05 a won game returns a null hint without calling the client (0.4891ms)
+✔ H05 a lost game returns a null hint without calling the client (0.3183ms)
+✔ H05 the no-action envelope is labelled fallback (0.2877ms)
+✔ H06 legal east with an irrelevant explanation passes the runtime gates (0.3634ms)
+✔ H06 the revised explanation passes the same runtime gates (0.5084ms)
+✔ signal: latency is finish minus start on the supplied clock (1.6138ms)
+✔ signal: a model-success event has exactly the four permitted fields (1.9976ms)
+✔ signal: a timeout emits once with outcome timeout and fallback true (39.5463ms)
+✔ signal: validation failure and provider failure are distinct causes behind the same fallback (0.96ms)
+✔ signal: no-action completion emits exactly once without a client call (0.1732ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 275.5879
+PASS supplied adapter checks

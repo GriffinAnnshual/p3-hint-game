@@ -1,5 +1,9 @@
 # P3 real-browser checks (not covered by the fixed suite)
 
+Build tested: the browser checks ran on the compiled `dist/` of commit `23deba7` (`node dist/server.js`). The
+only later code change is the whitespace-only review fix F1 (`2fe42ca`), so the behaviour is the same. The final
+release run used `python lab.py serve --candidate project/game`, which recompiles from source before serving.
+
 | Check | Steps | Expected | Observed (date, browser) |
 |---|---|---|---|
 | Loading | `MODE=timeout`; click Hint | "Loading advice..." and Hint disabled; move buttons still work | ✔ 4 Dec 2026, Edge. `--mode timeout`: "Loading advice..." with Hint disabled for about 2 s, then `Suggested: east - A permitted next move.` (source: fallback, `hint-ce3dd8a9`); event `outcome":"timeout","fallback":true`, latency 2004 ms. Move buttons still worked while loading |

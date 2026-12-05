@@ -1,0 +1,13 @@
+{"requestId":"hint-39a8ff77","latencyMs":2.0927000000010594,"outcome":"validation-failure","fallback":true}
+{"requestId":"hint-ce3dd8a9","latencyMs":2004.2258999999995,"outcome":"timeout","fallback":true}
+{"requestId":"hint-4b771c96","latencyMs":2009.0249999999978,"outcome":"timeout","fallback":true}
+{"requestId":"hint-ade3f79c","latencyMs":2011.1883000000016,"outcome":"timeout","fallback":true}
+{"requestId":"hint-b72a7500","latencyMs":1.2206000000005588,"outcome":"model-success","fallback":false}
+{"requestId":"hint-a80f4e1f","latencyMs":1.1004000000002634,"outcome":"model-success","fallback":false}
+{"requestId":"hint-c1f8e332","latencyMs":1.2162000000025728,"outcome":"model-success","fallback":false}
+{"requestId":"hint-9c732021","latencyMs":0.38659999999799766,"outcome":"model-success","fallback":false}
+{"requestId":"hint-3808606e","latencyMs":0.5400999999983469,"outcome":"model-success","fallback":false}
+{"requestId":"hint-bdb31b40","latencyMs":3.523299999986193,"outcome":"model-success","fallback":false}
+{"requestId":"hint-69d92b8b","latencyMs":0.30760000000009313,"outcome":"no-action","fallback":true}
+{"requestId":"hint-062858eb","latencyMs":1.2476999999998952,"outcome":"model-success","fallback":false}
+{"requestId":"hint-bde34e1c","latencyMs":0.8735999999998967,"outcome":"validation-failure","fallback":true}

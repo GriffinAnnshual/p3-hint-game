@@ -1,0 +1,51 @@
+# npx tsc -p tsconfig.json && node --test tests/*.test.mjs   (in project/game, commit 57c7c8b, 2026-12-05T10:07:40Z, Node v26.11.1)
+✔ H01 permitted east at the start is accepted from the model (3.6501ms)
+✔ H01 accepted explanation is returned without trimming (0.3444ms)
+✔ H01 extra response fields are omitted from the public hint (0.3167ms)
+✔ H01 an explanation of exactly 160 UTF-16 units is accepted (0.4031ms)
+✔ H02 west from the starting edge falls back to east (0.3044ms)
+✔ H02 north from the starting edge falls back to east (0.3455ms)
+✔ H02 south into the wall from (1,0) falls back to east (0.2769ms)
+✔ H02 east from (2,1) falls back to north (0.2119ms)
+✔ H03 malformed JSON text falls back (0.5372ms)
+✔ H03 parsed null falls back (0.3636ms)
+✔ H03 parsed array falls back (0.2074ms)
+✔ H03 a response without an action falls back (0.1663ms)
+✔ H03 an action whose type is not move falls back (0.1723ms)
+✔ H03 an unknown direction value falls back (0.3378ms)
+✔ H03 a whitespace-only explanation falls back (0.5717ms)
+✔ H03 an explanation of 161 UTF-16 units falls back (0.3403ms)
+✔ H04 an abort-aware hanging client times out to fallback (63.043ms)
+✔ H04 a provider failure falls back (0.3913ms)
+✔ H04 an HTTP error status from the transport falls back (0.2005ms)
+✔ H05 a won game returns a null hint without calling the client (0.1626ms)
+✔ H05 a lost game returns a null hint without calling the client (0.0971ms)
+✔ H05 the no-action envelope is labelled fallback (0.0967ms)
+✔ H06 legal east with an irrelevant explanation passes the runtime gates (0.1358ms)
+✔ H06 the revised explanation passes the same runtime gates (0.169ms)
+✔ permitted: near the goal, south to the exit is accepted from the model (2.9954ms)
+✔ valid-shaped but illegal: west into the wall from (2,1) falls back to north (0.3955ms)
+✔ timeout: a hanging client at (0,1) falls back to north, and the event says timeout (64.7713ms)
+✔ no permitted action: a lost game returns a null hint and never calls the client (0.7942ms)
+✔ advice leaves the posted state unchanged (position, moves, score, collected, status) (1.1949ms)
+✔ every fallback the server picks is explained as allowed by my presentation function (3.3712ms)
+✔ normal: at the start only east and south are allowed (north and west are off the edge) (3.4696ms)
+✔ normal: at (1,0) south is blocked by the wall, so east and west remain (0.8062ms)
+✔ boundary: a won game has no allowed moves (0.3175ms)
+✔ explainHint: east from (1,0) is allowed and collects the treasure (0.501ms)
+✔ explainHint: north at the start is not allowed (0.1539ms)
+✔ the functions never change the board or the state (0.284ms)
+✔ signal: latency is finish minus start on the supplied clock (1.7856ms)
+✔ signal: a model-success event has exactly the four permitted fields (0.8967ms)
+✔ signal: a timeout emits once with outcome timeout and fallback true (39.0612ms)
+✔ signal: validation failure and provider failure are distinct causes behind the same fallback (1.5668ms)
+✔ signal: no-action completion emits exactly once without a client call (0.3617ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 305.0125
+# exit 0
